@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CreateTaskDialog</class>
+ <widget class="QDialog" name="CreateTaskDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>490</width>
+    <height>490</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Yeni Görev Ata</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #ffffff;
+}
+QLabel#lblTaskCreatorInfo {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: bold;
+}
+QLineEdit, QTextEdit, QComboBox, QDateTimeEdit {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    background-color: #f8fafc;
+}
+QComboBox::drop-down, QDateTimeEdit::drop-down {
+    border: none;
+    width: 24px;
+}
+QPushButton {
+    border-radius: 8px;
+    padding: 9px 20px;
+    min-height: 20px;
+    min-width: 96px;
+    font-size: 13px;
+    font-weight: bold;
+}
+QPushButton#btnSaveTask {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    min-width: 128px;
+}
+QPushButton#btnCancelTask {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>20</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>20</number>
+   </property>
+   <property name="bottomMargin">
+    <number>20</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblTaskCreatorInfo">
+     <property name="text">
+      <string>İşi Açan: Ad Soyad</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblTaskTitle">
+     <property name="text">
+      <string>Görev Başlığı</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="txtTaskTitle">
+     <property name="placeholderText">
+      <string>Görev başlığı (örn. Bulaşıkları makineye yerleştir)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblTaskDesc">
+     <property name="text">
+      <string>Açıklama (İsteğe Bağlı)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTextEdit" name="txtTaskDesc">
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>90</height>
+      </size>
+     </property>
+     <property name="placeholderText">
+      <string>Görev detayları veya notlar...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblTaskAssignee">
+     <property name="text">
+      <string>Atanan Kişi (İsteğe Bağlı)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QComboBox" name="cmbTaskAssignee"/>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblTaskPriority">
+     <property name="text">
+      <string>Öncelik</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QComboBox" name="cmbTaskPriority">
+     <item>
+      <property name="text">
+       <string>Düşük</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Orta</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Yüksek</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Acil</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="dueDateRow">
+     <item>
+      <widget class="QCheckBox" name="chkUseDueDate">
+       <property name="text">
+        <string>Son tarih ekle</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDateTimeEdit" name="dtTaskDueDate">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="calendarPopup">
+        <bool>true</bool>
+       </property>
+       <property name="displayFormat">
+        <string>dd.MM.yyyy HH:mm</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>15</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonRow">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnCancelTask">
+       <property name="text">
+        <string>İptal</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSaveTask">
+       <property name="text">
+        <string>Görevi Kaydet</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AuthWindow</class>
+ <widget class="QMainWindow" name="AuthWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>540</width>
+    <height>640</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>520</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>House Worker - Giriş ve Kayıt</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f3f6fb;
+}
+QFrame#authCard {
+    background-color: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+}
+QLabel#lblBrandTitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e293b;
+}
+QLabel#lblBrandSubtitle {
+    font-size: 13px;
+    color: #64748b;
+}
+QTabWidget::pane {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    top: -1px;
+}
+QTabBar::tab {
+    background: #eef2f7;
+    color: #475569;
+    padding: 10px 14px;
+    min-width: 102px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 4px;
+}
+QTabBar::tab:selected {
+    background: #2563eb;
+    color: #ffffff;
+}
+QLineEdit {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13px;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+QLineEdit:focus {
+    border: 2px solid #2563eb;
+    background-color: #ffffff;
+}
+QLineEdit#txtVerifyCode {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 6px;
+}
+QPushButton {
+    border-radius: 8px;
+    padding: 10px 20px;
+    min-height: 22px;
+    font-size: 13px;
+    font-weight: bold;
+}
+QPushButton#btnLogin, QPushButton#btnRegister, QPushButton#btnVerifyEmail {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+}
+QPushButton#btnLogin:hover, QPushButton#btnRegister:hover, QPushButton#btnVerifyEmail:hover {
+    background-color: #1d4ed8;
+}
+QPushButton#btnLogin:disabled, QPushButton#btnRegister:disabled, QPushButton#btnVerifyEmail:disabled {
+    background-color: #93c5fd;
+}
+QPushButton#btnGoForgot, QPushButton#btnResendCode {
+    background-color: transparent;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+QPushButton#btnGoForgot:hover, QPushButton#btnResendCode:hover {
+    background-color: #eff6ff;
+}
+QLabel#lblAuthStatus {
+    color: #475569;
+    font-size: 12px;
+    padding: 4px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="leftMargin">
+     <number>28</number>
+    </property>
+    <property name="topMargin">
+     <number>24</number>
+    </property>
+    <property name="rightMargin">
+     <number>28</number>
+    </property>
+    <property name="bottomMargin">
+     <number>24</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="authCard">
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="cardLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>24</number>
+       </property>
+       <property name="topMargin">
+        <number>24</number>
+       </property>
+       <property name="rightMargin">
+        <number>24</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblBrandTitle">
+         <property name="text">
+          <string>House Worker</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblBrandSubtitle">
+         <property name="text">
+          <string>Ev içi görev paylaşımı ve ortak alışveriş listesi</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTabWidget" name="tabAuth">
+         <property name="font">
+          <font>
+           <pointsize>10</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <property name="elideMode">
+          <enum>Qt::ElideNone</enum>
+         </property>
+         <property name="usesScrollButtons">
+          <bool>false</bool>
+         </property>
+         <widget class="QWidget" name="tabLogin">
+          <attribute name="title">
+           <string>Giriş Yap</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="loginLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>18</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>16</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblLoginUser">
+             <property name="text">
+              <string>Kullanıcı Adı veya E-posta</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtLoginUsername">
+             <property name="placeholderText">
+              <string>Kullanıcı Adı veya example@mail.com</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblLoginPass">
+             <property name="text">
+              <string>Şifre</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtLoginPassword">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+             <property name="placeholderText">
+              <string>Şifrenizi girin</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnLogin">
+             <property name="text">
+              <string>Giriş Yap</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnGoForgot">
+             <property name="text">
+              <string>Şifremi Unuttum (6 Haneli Kod)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="loginSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tabRegister">
+          <attribute name="title">
+           <string>Kayıt Ol</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="registerLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>16</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>16</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblRegFullName">
+             <property name="text">
+              <string>Ad Soyad</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtRegFullName">
+             <property name="placeholderText">
+              <string>Ad Soyad</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblRegUsername">
+             <property name="text">
+              <string>Kullanıcı Adı (Benzersiz)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtRegUsername">
+             <property name="placeholderText">
+              <string>Kullanıcı Adı</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblRegEmail">
+             <property name="text">
+              <string>E-posta Adresi</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtRegEmail">
+             <property name="placeholderText">
+              <string>example@mail.com</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblRegPassword">
+             <property name="text">
+              <string>Şifre (En az 6 karakter)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtRegPassword">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+             <property name="placeholderText">
+              <string>Güçlü bir şifre belirleyin</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRegister">
+             <property name="text">
+              <string>Kayıt Ol ve Kod Gönder</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="registerSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tabVerify">
+          <attribute name="title">
+           <string>Kod Doğrula</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verifyLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>18</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>16</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblVerifyInfo">
+             <property name="text">
+              <string>E-posta adresinize gönderilen 6 haneli doğrulama kodunu aşağıya girin.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblVerifyEmail">
+             <property name="text">
+              <string>E-posta Adresi</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtVerifyEmail">
+             <property name="placeholderText">
+              <string>example@mail.com</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblVerifyCode">
+             <property name="text">
+              <string>6 Haneli Doğrulama Kodu</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtVerifyCode">
+             <property name="maxLength">
+              <number>6</number>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="placeholderText">
+              <string>000000</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnVerifyEmail">
+             <property name="text">
+              <string>Kodu Doğrula ve Giriş Yap</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnResendCode">
+             <property name="text">
+              <string>Kodu Tekrar Gönder</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verifySpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblAuthStatus">
+         <property name="text">
+          <string>Sunucu: http://localhost:8000</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,1213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1180</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>660</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>House Worker - Ev Yönetimi</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f3f6fb;
+}
+QFrame#topBarFrame {
+    background-color: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+}
+QLabel#lblAppTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e293b;
+}
+QLabel#lblCurrentUser {
+    color: #334155;
+    font-weight: bold;
+}
+QLabel#lblHouseName {
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e293b;
+}
+QLabel#lblHouseRoleBadge {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: bold;
+}
+QTabWidget::pane {
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background-color: #ffffff;
+    top: -1px;
+}
+QTabBar::tab {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 10px 22px;
+    min-width: 135px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 6px;
+}
+QTabBar::tab:selected {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+QLineEdit, QComboBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 2px solid #2563eb;
+    background-color: #ffffff;
+}
+QPushButton {
+    border-radius: 7px;
+    padding: 8px 16px;
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+QPushButton:hover {
+    background-color: #e2e8f0;
+}
+QPushButton#btnNewTask, QPushButton#btnShopAdd, QPushButton#btnCreateHouse, QPushButton#btnChangePassword, QPushButton#btnProfileSaveHouse, QPushButton#btnProfileAddMember {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+}
+QPushButton#btnNewTask:hover, QPushButton#btnShopAdd:hover, QPushButton#btnCreateHouse:hover, QPushButton#btnChangePassword:hover, QPushButton#btnProfileSaveHouse:hover, QPushButton#btnProfileAddMember:hover {
+    background-color: #1d4ed8;
+}
+QPushButton#btnTaskComplete, QPushButton#btnShopToggle {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+}
+QPushButton#btnTaskComplete:hover, QPushButton#btnShopToggle:hover {
+    background-color: #15803d;
+}
+QPushButton#btnTaskDelete, QPushButton#btnShopDelete, QPushButton#btnRemoveMember, QPushButton#btnDeleteHouse, QPushButton#btnLogout {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+QPushButton#btnTaskDelete:hover, QPushButton#btnShopDelete:hover, QPushButton#btnRemoveMember:hover, QPushButton#btnDeleteHouse:hover, QPushButton#btnLogout:hover {
+    background-color: #fee2e2;
+}
+QTableWidget {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    gridline-color: #e2e8f0;
+    background-color: #ffffff;
+    alternate-background-color: #f8fafc;
+    selection-background-color: #dbeafe;
+    selection-color: #1e3a8a;
+}
+QHeaderView::section {
+    background-color: #f1f5f9;
+    color: #334155;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    font-weight: bold;
+}
+QGroupBox {
+    font-weight: bold;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+    color: #1e293b;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>14</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="topBarFrame">
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QHBoxLayout" name="topBarLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblAppTitle">
+         <property name="text">
+          <string>House Worker</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblHouseSelector">
+         <property name="text">
+          <string>Aktif Ev:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="cmbHouses">
+         <property name="minimumSize">
+          <size>
+           <width>220</width>
+           <height>0</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnCreateHouse">
+         <property name="minimumSize">
+          <size>
+           <width>112</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>+ Yeni Ev</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRefreshAll">
+         <property name="minimumSize">
+          <size>
+           <width>88</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Yenile</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="topBarSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblCurrentUser">
+         <property name="text">
+          <string>ID: - | Ad Soyad</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnLogout">
+         <property name="minimumSize">
+          <size>
+           <width>104</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Çıkış Yap</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabMain">
+      <property name="font">
+       <font>
+        <pointsize>10</pointsize>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <property name="elideMode">
+       <enum>Qt::ElideNone</enum>
+      </property>
+      <property name="usesScrollButtons">
+       <bool>false</bool>
+      </property>
+      <widget class="QWidget" name="tabTasks">
+       <attribute name="title">
+        <string>Yapılacak İşler</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="tasksLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>14</number>
+        </property>
+        <property name="topMargin">
+         <number>14</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="taskToolbar">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblTaskFilter">
+            <property name="text">
+             <string>Durum:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cmbTaskStatusFilter">
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>0</height>
+             </size>
+            </property>
+            <item>
+             <property name="text">
+              <string>Tümü</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Bekliyor</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Devam Ediyor</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Tamamlandı</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>İptal</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkOnlyMine">
+            <property name="text">
+             <string>Sadece Bana Atananlar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="taskToolbarSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnNewTask">
+            <property name="minimumSize">
+             <size>
+              <width>155</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>+ Yeni Görev Ata</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTaskEdit">
+            <property name="minimumSize">
+             <size>
+              <width>96</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Düzenle</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTaskInProgress">
+            <property name="minimumSize">
+             <size>
+              <width>92</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Başlat</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTaskComplete">
+            <property name="minimumSize">
+             <size>
+              <width>110</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Tamamla</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTaskDelete">
+            <property name="minimumSize">
+             <size>
+              <width>72</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Sil</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tblTasks">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Görev</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>İşi Açan</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Atanan Kişi</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Öncelik</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Durum</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Son Tarih</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabShopping">
+       <attribute name="title">
+        <string>Alışveriş Listesi</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="shoppingLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>14</number>
+        </property>
+        <property name="topMargin">
+         <number>14</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="grpShoppingAdd">
+          <property name="title">
+           <string>Yeni Ürün Ekle</string>
+          </property>
+          <layout class="QHBoxLayout" name="shopAddLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLineEdit" name="txtShopName">
+             <property name="minimumSize">
+              <size>
+               <width>180</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>Ürün adı (örn. Süt)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtShopQty">
+             <property name="minimumSize">
+              <size>
+               <width>95</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>120</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>Miktar</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbShopCategory">
+             <property name="minimumSize">
+              <size>
+               <width>110</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+             <item>
+              <property name="text">
+               <string>Market</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Manav</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Kasap</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Fırın</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Temizlik</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Genel</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbShopAssignee">
+             <property name="minimumSize">
+              <size>
+               <width>175</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtShopNote">
+             <property name="placeholderText">
+              <string>Not (isteğe bağlı)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnShopAdd">
+             <property name="minimumSize">
+              <size>
+               <width>92</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>+ Ekle</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="shopToolbar">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblShopCategoryFilter">
+            <property name="text">
+             <string>Kategori:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cmbShopCategoryFilter">
+            <property name="minimumSize">
+             <size>
+              <width>115</width>
+              <height>0</height>
+             </size>
+            </property>
+            <item>
+             <property name="text">
+              <string>Tümü</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Market</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Manav</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Kasap</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Fırın</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Temizlik</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Genel</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkHidePurchased">
+            <property name="text">
+             <string>Alınanları Gizle</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="shopToolbarSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnShopToggle">
+            <property name="minimumSize">
+             <size>
+              <width>160</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Alındı / Alınmadı</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnShopDelete">
+            <property name="minimumSize">
+             <size>
+              <width>118</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Seçiliyi Sil</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnShopClearPurchased">
+            <property name="minimumSize">
+             <size>
+              <width>165</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Alınanları Temizle</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tblShopping">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Durum</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ürün</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Miktar</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Kategori</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Not / Alacak Kişi</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ekleyen</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabHouseMembers">
+       <attribute name="title">
+        <string>Ev ve Üyeler</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="membersLayout">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>14</number>
+        </property>
+        <property name="topMargin">
+         <number>14</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="houseHeaderRow">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblHouseName">
+            <property name="text">
+             <string>Ev seçilmedi</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblHouseRoleBadge">
+            <property name="text">
+             <string>Rol: -</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="houseHeaderSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnLeaveHouse">
+            <property name="minimumSize">
+             <size>
+              <width>124</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Evden Ayrıl</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteHouse">
+            <property name="minimumSize">
+             <size>
+              <width>96</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Evi Sil</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHouseDesc">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tblMembers">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ad Soyad</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Kullanıcı Adı</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Rol</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>E-posta</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="memberActionRow">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <spacer name="memberActionSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTransferAdmin">
+            <property name="minimumSize">
+             <size>
+              <width>240</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Seçili Üyeye Yöneticiliği Devret</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRemoveMember">
+            <property name="minimumSize">
+             <size>
+              <width>160</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Seçili Üyeyi Çıkar</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabProfile">
+       <attribute name="title">
+        <string>Profil</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="profileLayout">
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <property name="leftMargin">
+         <number>16</number>
+        </property>
+        <property name="topMargin">
+         <number>14</number>
+        </property>
+        <property name="rightMargin">
+         <number>16</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="grpProfileInfo">
+          <property name="title">
+           <string>Hesap Bilgilerim</string>
+          </property>
+          <layout class="QHBoxLayout" name="profileInfoLayout">
+           <property name="spacing">
+            <number>20</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblProfileUserId">
+             <property name="text">
+              <string>ID: -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblProfileFullName">
+             <property name="text">
+              <string>Ad Soyad: -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblProfileUsername">
+             <property name="text">
+              <string>Kullanıcı Adı: -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblProfileEmail">
+             <property name="text">
+              <string>E-posta: -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="profileInfoSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpProfilePassword">
+          <property name="title">
+           <string>Şifre Güncelle</string>
+          </property>
+          <layout class="QHBoxLayout" name="profilePasswordLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QLineEdit" name="txtCurrentPassword">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+             <property name="placeholderText">
+              <string>Mevcut şifreniz</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtNewPassword">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+             <property name="placeholderText">
+              <string>Yeni şifre (en az 6 karakter)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtConfirmPassword">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+             <property name="placeholderText">
+              <string>Yeni şifre (tekrar)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnChangePassword">
+             <property name="minimumSize">
+              <size>
+               <width>155</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Şifreyi Güncelle</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpProfileHouseEdit">
+          <property name="title">
+           <string>Aktif Ev İsmini Güncelle (Yönetici)</string>
+          </property>
+          <layout class="QHBoxLayout" name="profileHouseEditLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QLineEdit" name="txtProfileHouseName">
+             <property name="placeholderText">
+              <string>Ev adı (örn. Ana Ev)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtProfileHouseDesc">
+             <property name="placeholderText">
+              <string>Ev açıklaması (isteğe bağlı)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnProfileSaveHouse">
+             <property name="minimumSize">
+              <size>
+               <width>165</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Ev İsmini Güncelle</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpProfileAddMember">
+          <property name="title">
+           <string>Eve Kullanıcı Ekle (Yönetici)</string>
+          </property>
+          <layout class="QHBoxLayout" name="profileAddMemberLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QComboBox" name="cmbProfileMemberUser">
+             <property name="minimumSize">
+              <size>
+               <width>340</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnProfileAddMember">
+             <property name="minimumSize">
+              <size>
+               <width>170</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>+ Eve Kullanıcı Ekle</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="profileBottomSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
