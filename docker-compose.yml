@@ -1,0 +1,72 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: house-worker-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-veyltech}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-Vt135246}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-house_worker}
+    volumes:
+      - house_worker_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: house-worker-backend:latest
+    container_name: house-worker-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGODB_URL: mongodb://${MONGO_ROOT_USER:-veyltech}:${MONGO_ROOT_PASSWORD:-Vt135246}@mongodb:27017/${MONGO_DB_NAME:-house_worker}?authSource=admin
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.gui
+    image: house-worker-gui:latest
+    container_name: house-worker-frontend
+    restart: unless-stopped
+    environment:
+      APP_MODE: frontend
+      HOUSE_WORKER_API_URL: http://backend:8000
+      SCREEN_RESOLUTION: 1280x820x24
+    ports:
+      - "6080:6080"
+    volumes:
+      - ./frontend/ui:/app/frontend/ui
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  qt-designer:
+    build:
+      context: .
+      dockerfile: Dockerfile.gui
+    image: house-worker-gui:latest
+    container_name: house-worker-qt-designer
+    restart: unless-stopped
+    environment:
+      APP_MODE: designer
+      SCREEN_RESOLUTION: 1360x860x24
+    ports:
+      - "6081:6080"
+    volumes:
+      - ./frontend/ui:/app/frontend/ui
+
+volumes:
+  house_worker_mongo_data:
