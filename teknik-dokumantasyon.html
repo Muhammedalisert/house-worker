@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Worker — Teknik Mimari ve Sistem Dokümantasyonu</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --sidebar-w: 270px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 14px 10px 6px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-util {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-util:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 36px 48px 80px;
+      max-width: 1220px;
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 38px 40px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tech-pill {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 10px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      color: var(--text-secondary);
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.violet {
+      border-left-color: var(--violet);
+      background: var(--violet-soft);
+    }
+
+    /* Inline Code & Code Blocks */
+    code {
+      font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+      border: 1px solid #1e293b;
+      position: relative;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: 13px;
+    }
+
+    .code-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+      margin: 16px 0 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin: 14px 0 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--surface-alt);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .m-get { background: var(--primary-soft); color: var(--primary); }
+    .m-post { background: var(--emerald-soft); color: var(--emerald); }
+    .m-patch { background: var(--amber-soft); color: var(--amber); }
+    .m-delete { background: var(--rose-soft); color: var(--rose); }
+    .b-admin { background: var(--violet-soft); color: var(--violet); font-family: inherit; }
+    .b-auth { background: var(--surface-alt); color: var(--text-secondary); font-family: inherit; }
+    .b-pub { background: var(--emerald-soft); color: var(--emerald); font-family: inherit; }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Schema Cards */
+    .schema-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .schema-card-head {
+      padding: 14px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .schema-card-head h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--primary);
+    }
+
+    .schema-card-body {
+      padding: 16px 20px;
+    }
+
+    /* Accordion Q&A */
+    details.qa {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.qa summary {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.qa summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    details.qa[open] summary::after {
+      content: "−";
+    }
+
+    details.qa .qa-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    /* File Tree */
+    .tree {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      background: var(--code-bg);
+      color: #cbd5e1;
+      padding: 18px 22px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .tree .dir { color: #60a5fa; font-weight: 700; }
+    .tree .cmt { color: #94a3b8; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 24px 20px 60px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .sidebar, .filter-bar, .btn-util { display: none !important; }
+      .main { margin-left: 0; padding: 0; max-width: 100%; }
+      body { background: #fff; color: #000; }
+      .card, .schema-card, .diagram-box, details.qa { break-inside: avoid; box-shadow: none; }
+      details.qa[open] .qa-body { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sol Sabit Navigasyon -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">HW</div>
+      <div>
+        <div class="brand-title">House Worker</div>
+        <div class="brand-sub">Teknik Sistem Dokümanı</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Mimari & Genel Bakış</div>
+    <ul class="nav-links">
+      <li><a href="#ozet" class="active">1. Proje Özeti ve Mimari</a></li>
+      <li><a href="#klasor">2. Klasör ve Modül Yapısı</a></li>
+    </ul>
+
+    <div class="nav-group-label">Backend (FastAPI)</div>
+    <ul class="nav-links">
+      <li><a href="#backend">3. FastAPI Teknik Mimarisi</a></li>
+      <li><a href="#guvenlik">4. JWT, Brevo OTP & RBAC</a></li>
+      <li><a href="#api">5. REST API Uç Noktaları</a></li>
+    </ul>
+
+    <div class="nav-group-label">Veritabanı (MongoDB)</div>
+    <ul class="nav-links">
+      <li><a href="#veritabani">6. NoSQL Tasarım Kararları</a></li>
+      <li><a href="#er-diyagram">7. Veritabanı ER Şeması</a></li>
+      <li><a href="#koleksiyonlar">8. Koleksiyonlar & İndeksler</a></li>
+    </ul>
+
+    <div class="nav-group-label">Frontend & DevOps</div>
+    <ul class="nav-links">
+      <li><a href="#pyqt5">9. PyQt5 & Qt Designer</a></li>
+      <li><a href="#threading">10. QThread & Oturum Akışı</a></li>
+      <li><a href="#docker">11. Docker & Test Mimarisi</a></li>
+      <li><a href="#sunum-qa">12. Sunum Soru-Cevapları</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="btn-util" id="themeToggle" type="button">Koyu Tema</button>
+      <button class="btn-util" onclick="window.print()" type="button">PDF / Yazdır</button>
+    </div>
+  </aside>
+
+  <!-- Ana İçerik -->
+  <main class="main">
+
+    <!-- HERO -->
+    <header class="hero" id="ozet">
+      <span class="hero-badge">YAZILIM MÜHENDİSLİĞİ — TEKNİK MİMARİ SUNUMU</span>
+      <h1>House Worker: Ev İçi Görev &amp; Alışveriş Yönetim Sistemi</h1>
+      <p>
+        Çok kullanıcılı, rol tabanlı yetkilendirmeye (<strong>RBAC</strong>) sahip, asenkron
+        <strong>FastAPI + MongoDB</strong> backend servisi ile saf <strong>Qt Designer (.ui) + PyQt5</strong>
+        masaüstü istemcisinin <strong>Docker Compose</strong> üzerinde bütünleşik teknik mimarisi.
+      </p>
+      <div class="tech-pills">
+        <span class="tech-pill">Python 3.11</span>
+        <span class="tech-pill">FastAPI (ASGI)</span>
+        <span class="tech-pill">MongoDB 7 + Motor</span>
+        <span class="tech-pill">PyJWT (HS256) + bcrypt</span>
+        <span class="tech-pill">Brevo REST API (OTP)</span>
+        <span class="tech-pill">PyQt5 + Qt Designer (.ui)</span>
+        <span class="tech-pill">Docker Compose + noVNC</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">4</div>
+          <div class="kpi-label">Docker Konteyneri</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">6</div>
+          <div class="kpi-label">MongoDB Koleksiyonu</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">28</div>
+          <div class="kpi-label">REST API Endpoint</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">5</div>
+          <div class="kpi-label">Qt Designer .ui Ekranı</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">11 / 11</div>
+          <div class="kpi-label">Otomatik Test Başarısı</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. SİSTEM MİMARİSİ -->
+    <section id="mimari">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Üst Düzey Sistem Mimarisi (Client–Server + Containerized)</h2>
+      </div>
+      <p>
+        Sistem, <strong>ayrık istemci-sunucu (decoupled client-server)</strong> mimarisiyle tasarlanmıştır.
+        Masaüstü arayüzü (PyQt5) veritabanına <strong>asla doğrudan bağlanmaz</strong>; tüm iş kuralları,
+        doğrulamalar, kimlik denetimleri ve veri tutarlılığı <strong>FastAPI REST API</strong> katmanı
+        üzerinden merkezi olarak yönetilir. Bu sayede ileride aynı backend'e mobil veya web istemcisi eklemek
+        için backend kodunda değişiklik gerekmez.
+      </p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">Şekil 1 — Uçtan Uca Katmanlı Sistem Mimarisi ve Docker Ağı</div>
+        <svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sistem Mimarisi Diyagramı">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Docker Boundary -->
+          <rect x="14" y="14" width="952" height="362" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6" />
+          <text x="32" y="38" font-size="12" font-weight="700" fill="#64748b">DOCKER COMPOSE AĞI (house-worker_default)</text>
+
+          <!-- Frontend Column -->
+          <rect x="34" y="58" width="240" height="190" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="154" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">PyQt5 Masaüstü İstemcisi</text>
+          <text x="154" y="99" text-anchor="middle" font-size="11" fill="#475569">house-worker-frontend (:6080 noVNC)</text>
+          <rect x="50" y="112" width="208" height="34" rx="7" fill="#ffffff" stroke="#93c5fd" />
+          <text x="154" y="133" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Qt Designer .ui + uic.loadUi</text>
+          <rect x="50" y="154" width="208" height="34" rx="7" fill="#ffffff" stroke="#93c5fd" />
+          <text x="154" y="175" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">ApiWorker (QThread Asenkron)</text>
+          <rect x="50" y="196" width="208" height="38" rx="7" fill="#ffffff" stroke="#93c5fd" />
+          <text x="154" y="214" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">ApiClient (httpx + JWT Refresh)</text>
+          <text x="154" y="228" text-anchor="middle" font-size="10" fill="#64748b">.session.json yerel oturum</text>
+
+          <!-- Qt Designer Container -->
+          <rect x="34" y="268" width="240" height="86" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
+          <text x="154" y="294" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">Qt 5 Designer Konteyneri</text>
+          <text x="154" y="312" text-anchor="middle" font-size="11" fill="#475569">house-worker-qt-designer (:6081)</text>
+          <text x="154" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#6d28d9">Bind Mount: ./frontend/ui ↔ /app/frontend/ui</text>
+
+          <!-- Backend Column -->
+          <rect x="364" y="58" width="270" height="296" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+          <text x="499" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">FastAPI Backend (ASGI / Uvicorn)</text>
+          <text x="499" y="99" text-anchor="middle" font-size="11" fill="#475569">house-worker-backend (:8000 /docs)</text>
+
+          <rect x="382" y="114" width="234" height="42" rx="7" fill="#ffffff" stroke="#6ee7b7" />
+          <text x="499" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Routers (REST Controllers)</text>
+          <text x="499" y="147" text-anchor="middle" font-size="10.5" fill="#475569">/auth  •  /houses  •  /tasks  •  /shopping</text>
+
+          <rect x="382" y="166" width="234" height="42" rx="7" fill="#ffffff" stroke="#6ee7b7" />
+          <text x="499" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Pydantic v2 Schemas (DTO)</text>
+          <text x="499" y="199" text-anchor="middle" font-size="10.5" fill="#475569">Tip Doğrulama, Regex &amp; Serileştirme</text>
+
+          <rect x="382" y="218" width="234" height="42" rx="7" fill="#ffffff" stroke="#6ee7b7" />
+          <text x="499" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Core &amp; Security Dependencies</text>
+          <text x="499" y="251" text-anchor="middle" font-size="10.5" fill="#475569">JWT HS256 • bcrypt • HMAC-OTP • RBAC</text>
+
+          <rect x="382" y="270" width="234" height="66" rx="7" fill="#ffffff" stroke="#6ee7b7" />
+          <text x="499" y="289" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Services &amp; Data Access</text>
+          <text x="499" y="305" text-anchor="middle" font-size="10.5" fill="#475569">house_service (Üyelik &amp; $in Batch)</text>
+          <text x="499" y="321" text-anchor="middle" font-size="10.5" fill="#475569">brevo_service • Motor AsyncIOMotorClient</text>
+
+          <!-- MongoDB Column -->
+          <rect x="720" y="58" width="226" height="145" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+          <text x="833" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">MongoDB 7 (NoSQL)</text>
+          <text x="833" y="102" text-anchor="middle" font-size="11" fill="#475569">house-worker-mongo (:27017)</text>
+          <rect x="736" y="114" width="194" height="74" rx="7" fill="#ffffff" stroke="#fcd34d" />
+          <text x="833" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">DB: house_worker</text>
+          <text x="833" y="149" text-anchor="middle" font-size="10.5" fill="#475569">users • verification_codes</text>
+          <text x="833" y="165" text-anchor="middle" font-size="10.5" fill="#475569">houses • tasks • shopping_items</text>
+          <text x="833" y="180" text-anchor="middle" font-size="10" fill="#b45309">Kalıcı Volume + Unique &amp; TTL İndeksler</text>
+
+          <!-- Brevo External Service -->
+          <rect x="720" y="232" width="226" height="122" rx="12" fill="#fef2f2" stroke="#f43f5e" stroke-width="2" />
+          <text x="833" y="258" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">Brevo Email API (Harici)</text>
+          <text x="833" y="276" text-anchor="middle" font-size="10.5" fill="#475569">api.brevo.com/v3/smtp/email</text>
+          <rect x="736" y="288" width="194" height="52" rx="7" fill="#ffffff" stroke="#fda4af" />
+          <text x="833" y="307" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">6 Haneli OTP E-postaları</text>
+          <text x="833" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">Kayıt Doğrulama &amp; Şifre Sıfırlama</text>
+
+          <!-- Arrows -->
+          <line x1="274" y1="154" x2="362" y2="154" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)" />
+          <text x="318" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">HTTP/JSON</text>
+          <text x="318" y="170" text-anchor="middle" font-size="10" fill="#475569">Bearer JWT</text>
+
+          <line x1="634" y1="134" x2="718" y2="134" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)" />
+          <text x="676" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Async Motor</text>
+          <text x="676" y="150" text-anchor="middle" font-size="10" fill="#475569">BSON / TCP</text>
+
+          <line x1="634" y1="296" x2="718" y2="296" stroke="#475569" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+          <text x="676" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">HTTPS POST</text>
+          <text x="676" y="312" text-anchor="middle" font-size="10" fill="#475569">api-key header</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. KLASÖR YAPISI -->
+    <section id="klasor">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Proje Klasör ve Modül Yapısı</h2>
+      </div>
+      <p>
+        Proje, <strong>Sorumlulukların Ayrılığı (Separation of Concerns)</strong> prensibine göre
+        <code>app/</code> (Backend), <code>frontend/</code> (PyQt5 İstemci + Qt Designer <code>.ui</code>),
+        <code>tests/</code> (Otomatik Testler) ve <code>docker/</code> (Konteyner Orkestrasyonu) olarak ayrılmıştır:
+      </p>
+      <div class="tree">
+<span class="dir">house-worker/</span>
+├── <span class="dir">app/</span>                          <span class="cmt"># FastAPI Backend (Asenkron REST API)</span>
+│   ├── main.py                   <span class="cmt"># FastAPI uygulaması, lifespan (DB bağlan/kapat), CORS, /health</span>
+│   ├── <span class="dir">core/</span>
+│   │   ├── config.py             <span class="cmt"># Pydantic BaseSettings (.env yapılandırması)</span>
+│   │   ├── database.py           <span class="cmt"># Motor AsyncIOMotorClient + Unique &amp; TTL indeks kurulumu</span>
+│   │   ├── security.py           <span class="cmt"># bcrypt hash, JWT HS256, CSPRNG 6 haneli OTP + HMAC-SHA256</span>
+│   │   └── deps.py               <span class="cmt"># HTTPBearer + get_current_user + ObjectId doğrulama</span>
+│   ├── <span class="dir">schemas/</span>                  <span class="cmt"># Pydantic v2 Request/Response DTO modelleri</span>
+│   │   ├── common.py             <span class="cmt"># MessageResponse, UserSummary</span>
+│   │   ├── auth.py               <span class="cmt"># Kayıt, Doğrulama, Giriş, Refresh, Şifre Sıfırlama şemaları</span>
+│   │   ├── house.py              <span class="cmt"># Ev ve Üye (admin/member) şemaları</span>
+│   │   ├── task.py               <span class="cmt"># Görev oluşturma, güncelleme, öncelik/durum şemaları</span>
+│   │   └── shopping.py           <span class="cmt"># Alışveriş listesi ürün şemaları</span>
+│   ├── <span class="dir">services/</span>
+│   │   ├── brevo_service.py      <span class="cmt"># Brevo Transactional Email HTTP istemcisi + dev fallback</span>
+│   │   └── house_service.py      <span class="cmt"># Üyelik/Yönetici kontrolü, üye çözümleme, $in toplu okuma</span>
+│   └── <span class="dir">routers/</span>
+│       ├── auth.py               <span class="cmt"># /api/v1/auth/* (10 uç nokta)</span>
+│       ├── houses.py             <span class="cmt"># /api/v1/houses/* (9 uç nokta)</span>
+│       ├── tasks.py              <span class="cmt"># /api/v1/houses/{id}/tasks/* (4 uç nokta)</span>
+│       └── shopping.py           <span class="cmt"># /api/v1/houses/{id}/shopping/* (5 uç nokta)</span>
+├── <span class="dir">frontend/</span>                     <span class="cmt"># PyQt5 Masaüstü İstemcisi</span>
+│   ├── app.py                    <span class="cmt"># QApplication giriş noktası &amp; oturum kontrolü</span>
+│   ├── api_client.py             <span class="cmt"># httpx HTTP istemcisi + 401 otomatik JWT yenileme</span>
+│   ├── worker.py                 <span class="cmt"># QThread tabanlı arka plan ağ çalışanı (ApiWorker)</span>
+│   ├── <span class="dir">ui/</span>                       <span class="cmt"># Saf Qt Designer XML ekran tasarımları (.ui)</span>
+│   │   ├── auth_window.ui        <span class="cmt"># Giriş / Kayıt / 6 Haneli Kod Doğrulama</span>
+│   │   ├── forgot_password_dialog.ui
+│   │   ├── main_window.ui        <span class="cmt"># Görevler / Alışveriş Listesi / Ev ve Üyeler</span>
+│   │   ├── create_house_dialog.ui
+│   │   └── create_task_dialog.ui
+│   └── <span class="dir">views/</span>                    <span class="cmt"># uic.loadUi() ile .ui dosyalarını bağlayan kontrolcüler</span>
+│       ├── auth_window.py
+│       └── main_window.py
+├── <span class="dir">tests/</span>                        <span class="cmt"># Pytest entegrasyon &amp; offscreen PyQt5 UI testleri</span>
+│   ├── test_api.py
+│   └── test_frontend_ui.py
+├── docker-compose.yml            <span class="cmt"># 4 servislik orkestrasyon (mongo, backend, frontend, qt-designer)</span>
+├── Dockerfile.backend            <span class="cmt"># python:3.11-slim + healthcheck</span>
+└── Dockerfile.gui                <span class="cmt"># debian:bookworm-slim + PyQt5 + Qt Designer + Xvfb + noVNC</span>
+      </div>
+    </section>
+
+    <!-- 3. BACKEND TEKNİK MİMARİSİ -->
+    <section id="backend">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Backend Teknik Mimarisi (FastAPI + ASGI + Motor)</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Asenkron I/O (ASGI)</h3>
+          <p>
+            FastAPI, <strong>Uvicorn</strong> ASGI sunucusu üzerinde Python <code>asyncio</code> olay döngüsüyle çalışır.
+            MongoDB sorguları (<code>motor</code>) ve Brevo e-posta istekleri (<code>httpx.AsyncClient</code>)
+            tamamen <strong>non-blocking</strong> (<code>async/await</code>) yürütülür; I/O beklerken iş parçacığı kilitlenmez.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Pydantic v2 Tip Doğrulama</h3>
+          <p>
+            Her HTTP isteği router fonksiyonuna ulaşmadan önce <strong>Pydantic v2</strong> şemalarından geçer.
+            Regex kuralları (kullanıcı adı formatı, 6 haneli sayısal kod), <code>EmailStr</code> doğrulaması ve
+            alan uzunluk sınırları otomatik kontrol edilir; geçersiz veride <code>422 Unprocessable Entity</code> döner.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Dependency Injection &amp; Lifespan</h3>
+          <p>
+            FastAPI'nin <code>Depends(...)</code> mekanizması ile veritabanı bağlantısı (<code>get_database</code>)
+            ve oturum açmış kullanıcı (<code>get_current_user</code>) her uç noktaya temiz biçimde enjekte edilir.
+            Uygulama başlangıcında <code>lifespan</code> yöneticisi MongoDB'ye bağlanır ve tüm indeksleri otomatik oluşturur.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-caption">
+        <span>app/main.py — FastAPI Lifespan ile Veritabanı Yaşam Döngüsü Yönetimi</span>
+        <span>Python 3.11 / FastAPI</span>
+      </div>
+      <pre><code>@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await db_manager.connect()   # MongoDB ping + tüm Unique/TTL/Compound indekslerin oluşturulması
+    try:
+        yield
+    finally:
+        await db_manager.close() # Uygulama kapanırken bağlantı havuzunun temiz kapatılması
+
+app = FastAPI(title=settings.APP_NAME, version="1.0.0", lifespan=lifespan)
+app.include_router(auth.router, prefix="/api/v1")
+app.include_router(houses.router, prefix="/api/v1")
+app.include_router(tasks.router, prefix="/api/v1")
+app.include_router(shopping.router, prefix="/api/v1")</code></pre>
+
+      <div class="callout emerald">
+        <strong>Mühendislik Detayı — N+1 Sorgu Probleminin Önlenmesi:</strong>
+        Görev ve alışveriş listesi yanıtlarında PyQt5 tablosunun her satır için tekrar <code>GET /users/{id}</code>
+        çağırmasına gerek kalmaması için <code>app/services/house_service.py</code> içindeki
+        <code>build_user_summary_map()</code> fonksiyonu tüm ilgili <code>user_id</code> değerlerini bir kümede toplar ve
+        MongoDB'de tek bir <code>{"_id": {"$in": [...]}}</code> sorgusu ile tüm kullanıcı adlarını/rollerini bellekte eşler.
+      </div>
+    </section>
+
+    <!-- 4. GÜVENLİK, JWT, BREVO OTP VE RBAC -->
+    <section id="guvenlik">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Güvenlik Mimarisi: JWT, Brevo 6 Haneli OTP ve RBAC</h2>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">Şekil 2 — Kayıt, Brevo 6 Haneli OTP Doğrulama ve JWT Giriş Sekans Diyagramı</div>
+        <svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kimlik Doğrulama Sekans Diyagramı">
+          <defs>
+            <marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="seq-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Actors -->
+          <rect x="25" y="16" width="150" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+          <text x="100" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">PyQt5 İstemci</text>
+
+          <rect x="275" y="16" width="170" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <text x="360" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">FastAPI Backend</text>
+
+          <rect x="545" y="16" width="160" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+          <text x="625" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">MongoDB 7</text>
+
+          <rect x="785" y="16" width="150" height="36" rx="8" fill="#fef2f2" stroke="#e11d48" stroke-width="1.8" />
+          <text x="860" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Brevo API</text>
+
+          <!-- Lifelines -->
+          <line x1="100" y1="52" x2="100" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5" />
+          <line x1="360" y1="52" x2="360" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5" />
+          <line x1="625" y1="52" x2="625" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5" />
+          <line x1="860" y1="52" x2="860" y2="345" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5" />
+
+          <!-- Step 1 -->
+          <line x1="100" y1="84" x2="356" y2="84" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="228" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">1. POST /auth/register (username, email, pass)</text>
+
+          <!-- Step 2 -->
+          <line x1="360" y1="118" x2="621" y2="118" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="492" y="110" text-anchor="middle" font-size="11" fill="#334155">2. Kullanıcı ekle (bcrypt, is_verified=false) + HMAC(OTP)</text>
+
+          <!-- Step 3 -->
+          <line x1="360" y1="154" x2="856" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="610" y="146" text-anchor="middle" font-size="11" fill="#9f1239">3. POST /v3/smtp/email (HTML Şablon + 6 Haneli Kod)</text>
+
+          <!-- Step 4 -->
+          <line x1="356" y1="186" x2="104" y2="186" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#seq-ret)" />
+          <text x="228" y="178" text-anchor="middle" font-size="11" fill="#047857">4. 201 Created (Kod Doğrula sekmesine geç)</text>
+
+          <!-- Step 5 -->
+          <line x1="100" y1="226" x2="356" y2="226" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="228" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">5. POST /auth/verify-email (email, 6 haneli kod)</text>
+
+          <!-- Step 6 -->
+          <line x1="360" y1="260" x2="621" y2="260" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="492" y="252" text-anchor="middle" font-size="11" fill="#334155">6. compare_digest(HMAC) + TTL/Deneme Kontrolü → is_verified=true</text>
+
+          <!-- Step 7 -->
+          <line x1="356" y1="296" x2="104" y2="296" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#seq-ret)" />
+          <text x="228" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">7. 200 OK (access_token + refresh_token + user)</text>
+
+          <!-- Step 8 -->
+          <line x1="100" y1="330" x2="356" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#seq-arrow)" />
+          <text x="228" y="322" text-anchor="middle" font-size="11" fill="#1e293b">8. Sonraki tüm istekler: Authorization: Bearer &lt;JWT&gt;</text>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kriptografik Güvenlik Önlemleri</h3>
+          <ul>
+            <li><strong>Parola Saklama:</strong> <code>bcrypt.hashpw(password, bcrypt.gensalt())</code> ile her kullanıcı için rastgele salt üretilerek tek yönlü özetlenir.</li>
+            <li><strong>6 Haneli OTP Üretimi:</strong> Tahmin edilebilir <code>random</code> yerine kriptografik olarak güvenli <code>secrets.randbelow(900000) + 100000</code> kullanılır.</li>
+            <li><strong>OTP Özetleme &amp; Zamanlama Koruması:</strong> Kodlar veritabanında açık metin tutulmaz; sunucu gizli anahtarıyla <code>HMAC-SHA256</code> özetlenir ve <code>hmac.compare_digest()</code> ile sabit zamanlı karşılaştırılır.</li>
+            <li><strong>Brute-Force &amp; Spam Koruması:</strong> Maksimum <code>5</code> yanlış deneme hakkı, <code>10 dk</code> otomatik silinme (MongoDB TTL) ve <code>60 sn</code> yeniden kod gönderim bekleme süresi uygulanır.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>JWT ve Rol Tabanlı Yetkilendirme (RBAC)</h3>
+          <ul>
+            <li><strong>Çift Token Modeli:</strong> <code>access_token</code> (24 saat, API erişimi) ve <code>refresh_token</code> (30 gün, oturum yenileme). Token payload'ında <code>type</code> alanı (<code>"access"</code> / <code>"refresh"</code>) denetlenerek token karışıklığı engellenir.</li>
+            <li><strong>Doğrulanmamış Hesap Engeli:</strong> <code>is_verified == False</code> olan kullanıcı giriş yapmaya çalışırsa <code>403 Forbidden</code> döner; PyQt5 arayüzü kullanıcıyı otomatik kod doğrulama sekmesine yönlendirir.</li>
+            <li><strong>Tek Yönetici Kuralı (Single-Admin Invariant):</strong> Evi oluşturan kullanıcı otomatik <code>admin</code> olur. Eve eklenen herkes <code>member</code> olarak eklenir. <code>POST /transfer-admin</code> çağrısı eski yöneticiyi <code>member</code>, hedef üyeyi <code>admin</code> yaparak sistemde her zaman tam 1 yönetici kalmasını garanti eder.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. API UÇ NOKTALARI -->
+    <section id="api">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>REST API Uç Noktaları (<code>/api/v1</code>)</h2>
+      </div>
+      <p>
+        Tüm uç noktalar RESTful kaynak hiyerarşisine (<code>/houses/{house_id}/tasks</code>,
+        <code>/houses/{house_id}/shopping</code>) uygun tasarlanmıştır. Aşağıdaki filtreleri kullanarak
+        sunum sırasında ilgili modülü anında gösterebilirsiniz:
+      </p>
+
+      <div class="filter-bar" id="apiFilters">
+        <button class="filter-btn active" data-group="all" type="button">Tümü (28)</button>
+        <button class="filter-btn" data-group="auth" type="button">Auth (10)</button>
+        <button class="filter-btn" data-group="houses" type="button">Ev &amp; Üyeler (9)</button>
+        <button class="filter-btn" data-group="tasks" type="button">Görevler (4)</button>
+        <button class="filter-btn" data-group="shopping" type="button">Alışveriş (5)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="apiTable">
+          <thead>
+            <tr>
+              <th>Metot</th>
+              <th>Uç Nokta</th>
+              <th>Yetki</th>
+              <th>Teknik Açıklama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Auth -->
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/register</code></td><td><span class="badge b-pub">Public</span></td><td>Benzersiz kullanıcı adı &amp; e-posta ile kayıt açar, Brevo üzerinden 6 haneli OTP gönderir.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/verify-email</code></td><td><span class="badge b-pub">Public</span></td><td>6 haneli kodu doğrular, <code>is_verified=true</code> yapar ve JWT token çiftini döner.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/resend-code</code></td><td><span class="badge b-pub">Public</span></td><td>60 sn bekleme kuralıyla yeni doğrulama kodu üretir ve gönderir.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/login</code></td><td><span class="badge b-pub">Public</span></td><td>Kullanıcı adı (case-insensitive) veya e-posta + şifre ile JWT giriş yapar.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/refresh</code></td><td><span class="badge b-pub">Refresh JWT</span></td><td>Süresi dolan <code>access_token</code> için yeni token çifti üretir.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/forgot-password</code></td><td><span class="badge b-pub">Public</span></td><td>Şifre sıfırlama amaçlı 6 haneli OTP e-postası gönderir.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-post">POST</span></td><td><code>/auth/reset-password</code></td><td><span class="badge b-pub">Public</span></td><td>6 haneli kodu doğrulayarak bcrypt parolayı günceller.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-get">GET</span></td><td><code>/auth/me</code></td><td><span class="badge b-auth">JWT</span></td><td>Aktif oturum sahibinin profil bilgisini (integer <code>id</code>) döner.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-patch">PATCH</span></td><td><code>/auth/change-password</code></td><td><span class="badge b-auth">JWT</span></td><td>Profil sayfasında mevcut şifreyi doğrulayarak şifreyi günceller.</td></tr>
+            <tr data-group="auth"><td><span class="badge m-get">GET</span></td><td><code>/auth/users</code></td><td><span class="badge b-auth">JWT</span></td><td>Doğrulanmış kullanıcıları integer <code>id</code> değerleriyle listeler (ID bazlı üye ekleme için).</td></tr>
+
+            <!-- Houses -->
+            <tr data-group="houses"><td><span class="badge m-post">POST</span></td><td><code>/houses</code></td><td><span class="badge b-auth">JWT</span></td><td>Yeni ev oluşturur; oluşturan kullanıcı otomatik <code>admin</code> (Yönetici) olur.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-get">GET</span></td><td><code>/houses</code></td><td><span class="badge b-auth">JWT</span></td><td>Kullanıcının üyesi olduğu tüm evleri ve her evdeki rolünü listeler.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-get">GET</span></td><td><code>/houses/{house_id}</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Ev detayını ve tüm üye listesini (Yönetici / Üye) döner.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-patch">PATCH</span></td><td><code>/houses/{house_id}</code></td><td><span class="badge b-admin">Yönetici</span></td><td>Ev adını ve açıklamasını günceller.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-delete">DELETE</span></td><td><code>/houses/{house_id}</code></td><td><span class="badge b-admin">Yönetici</span></td><td>Evi ve ilişkili tüm görev + alışveriş kayıtlarını kademeli (cascade) siler.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-post">POST</span></td><td><code>/houses/{house_id}/members</code></td><td><span class="badge b-admin">Yönetici</span></td><td>Doğrulanmış bir kullanıcıyı integer <code>user_id</code> ile <code>member</code> olarak ekler.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-delete">DELETE</span></td><td><code>/houses/{house_id}/members/{uid}</code></td><td><span class="badge b-admin">Yönetici</span></td><td>Seçili üyeyi evden çıkarır (yönetici kendini çıkaramaz).</td></tr>
+            <tr data-group="houses"><td><span class="badge m-post">POST</span></td><td><code>/houses/{house_id}/transfer-admin</code></td><td><span class="badge b-admin">Yönetici</span></td><td>Tek yönetici kuralını koruyarak yöneticiliği başka bir ev üyesine devreder.</td></tr>
+            <tr data-group="houses"><td><span class="badge m-post">POST</span></td><td><code>/houses/{house_id}/leave</code></td><td><span class="badge b-auth">Üye</span></td><td>Yönetici dışındaki üyelerin evden ayrılmasını sağlar.</td></tr>
+
+            <!-- Tasks -->
+            <tr data-group="tasks"><td><span class="badge m-post">POST</span></td><td><code>/houses/{house_id}/tasks</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Evde görev açar; isteğe bağlı integer <code>assigned_to_id</code> ile üyeye atar.</td></tr>
+            <tr data-group="tasks"><td><span class="badge m-get">GET</span></td><td><code>/houses/{house_id}/tasks</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Görevleri <code>status</code>, <code>priority</code>, <code>assigned_to_id</code>, <code>created_by_id</code>, <code>only_mine</code> ile listeler.</td></tr>
+            <tr data-group="tasks"><td><span class="badge m-patch">PATCH</span></td><td><code>/houses/{house_id}/tasks/{tid}</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Görev başlığı, açıklama, öncelik, durum (<code>completed_at</code> dahil) veya sorumlu <code>assigned_to_id</code> günceller.</td></tr>
+            <tr data-group="tasks"><td><span class="badge m-delete">DELETE</span></td><td><code>/houses/{house_id}/tasks/{tid}</code></td><td><span class="badge b-admin">Oluşturan / Yönetici</span></td><td>Görevi yalnızca oluşturan kişi veya ev yöneticisi silebilir.</td></tr>
+
+            <!-- Shopping -->
+            <tr data-group="shopping"><td><span class="badge m-post">POST</span></td><td><code>/houses/{house_id}/shopping</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Ortak alışveriş listesine miktar, kategori, not ve isteğe bağlı alacak kişiyle ürün ekler.</td></tr>
+            <tr data-group="shopping"><td><span class="badge m-get">GET</span></td><td><code>/houses/{house_id}/shopping</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Önce alınmayanlar üstte olacak şekilde listeyi döner (<code>is_purchased</code>, <code>category</code>).</td></tr>
+            <tr data-group="shopping"><td><span class="badge m-patch">PATCH</span></td><td><code>/houses/{house_id}/shopping/{iid}/toggle</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>PyQt5 çift tık/buton için alındı durumunu tek istekte tersine çevirir (<code>purchased_by</code> kaydeder).</td></tr>
+            <tr data-group="shopping"><td><span class="badge m-delete">DELETE</span></td><td><code>/houses/{house_id}/shopping/purchased</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Alınmış olarak işaretlenen tüm ürünleri listeden tek seferde temizler.</td></tr>
+            <tr data-group="shopping"><td><span class="badge m-delete">DELETE</span></td><td><code>/houses/{house_id}/shopping/{iid}</code></td><td><span class="badge b-auth">Ev Üyesi</span></td><td>Belirli bir ürünü alışveriş listesinden siler.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. VERİTABANI TASARIM KARARLARI -->
+    <section id="veritabani">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Veritabanı Tasarım Kararları (MongoDB — Hibrit Modelleme)</h2>
+      </div>
+      <p>
+        MongoDB belge tabanlı (NoSQL) bir veritabanıdır. Bu projede <strong>gömülü (embedded)</strong> ve
+        <strong>referanslı (referenced)</strong> veri modelleme yaklaşımları bilinçli bir mühendislik
+        dengelemesiyle birlikte kullanılmıştır:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Neden <code>houses.members[]</code> Gömülü (Embedded)?</h3>
+          <ul>
+            <li>Bir evdeki üye sayısı doğası gereği küçüktür ve sınırlıdır (genellikle 2–10 kişi).</li>
+            <li>Her API isteğinde (<code>tasks</code> veya <code>shopping</code>) kullanıcının o evin üyesi ve/veya yöneticisi olup olmadığı kontrol edilir.</li>
+            <li><code>members</code> dizisini <code>houses</code> belgesine gömmek, üyelik ve rol doğrulamasının <strong>JOIN gerektirmeden tek bir okuma sorgusunda</strong> tamamlanmasını sağlar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Neden <code>tasks</code> ve <code>shopping_items</code> Ayrı Koleksiyon?</h3>
+          <ul>
+            <li>Görev ve alışveriş kayıtları zaman içinde sınırsız büyür; bunları <code>houses</code> içine gömmek MongoDB'nin 16 MB belge boyut sınırını ve yazma kilitlenmesini riske atardı.</li>
+            <li>Ayrı koleksiyonlarda <code>house_id</code> referansı ve <strong>bileşik indeksler (compound indexes)</strong> ile durum, kişi ve tarih bazlı filtrelemeler O(log N) performansla çalışır.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Büyük/Küçük Harf Duyarsız Benzersiz Kullanıcı Adı Stratejisi:</strong>
+        MongoDB'de <code>"Kullanici"</code> ve <code>"kullanici"</code> aynı kişi olarak çakışmaması için <code>users</code>
+        koleksiyonunda hem orijinal görünüm (<code>username</code>) hem de küçük harfe normalize edilmiş
+        <code>username_lower</code> alanı saklanır ve <code>username_lower</code> üzerine <code>unique: true</code>
+        indeksi konulur. Yarış durumlarında (race condition) MongoDB'nin <code>DuplicateKeyError</code> hatası yakalanıp
+        <code>409 Conflict</code> döndürülür.
+      </div>
+    </section>
+
+    <!-- 7. ER DİYAGRAMI -->
+    <section id="er-diyagram">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Veritabanı Şeması ve İlişki Diyagramı (ER / Document Schema)</h2>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">Şekil 3 — house_worker MongoDB Veritabanı Koleksiyon ve İlişki Diyagramı</div>
+        <svg viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Veritabanı ER Diyagramı">
+          <defs>
+            <marker id="er-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- USERS -->
+          <g transform="translate(20, 20)">
+            <rect width="265" height="232" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+            <rect width="265" height="34" rx="8" fill="#2563eb" />
+            <text x="14" y="22" font-size="13" font-weight="800" fill="#ffffff">users</text>
+            <text x="250" y="22" text-anchor="end" font-size="10.5" fill="#dbeafe">Koleksiyon</text>
+
+            <text x="14" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">PK _id : Integer (Auto-Inc)</text>
+            <text x="14" y="76" font-size="11.5" fill="#1e293b">username : String</text>
+            <text x="14" y="96" font-size="11.5" font-weight="700" fill="#059669">UQ username_lower : String</text>
+            <text x="14" y="116" font-size="11.5" font-weight="700" fill="#059669">UQ email : String (lowercase)</text>
+            <text x="14" y="136" font-size="11.5" fill="#1e293b">full_name : String</text>
+            <text x="14" y="156" font-size="11.5" fill="#1e293b">password_hash : String (bcrypt)</text>
+            <text x="14" y="176" font-size="11.5" fill="#1e293b">is_verified : Boolean</text>
+            <text x="14" y="196" font-size="11.5" fill="#64748b">verified_at : Date (optional)</text>
+            <text x="14" y="216" font-size="11.5" fill="#64748b">created_at, updated_at : Date</text>
+          </g>
+
+          <!-- VERIFICATION_CODES -->
+          <g transform="translate(20, 310)">
+            <rect width="265" height="196" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2" />
+            <rect width="265" height="34" rx="8" fill="#e11d48" />
+            <text x="14" y="22" font-size="13" font-weight="800" fill="#ffffff">verification_codes</text>
+            <text x="250" y="22" text-anchor="end" font-size="10.5" fill="#ffe4e6">TTL Koleksiyonu</text>
+
+            <text x="14" y="56" font-size="11.5" font-weight="700" fill="#9f1239">PK _id : Integer (Auto-Inc)</text>
+            <text x="14" y="76" font-size="11.5" font-weight="700" fill="#2563eb">IDX email : String</text>
+            <text x="14" y="96" font-size="11.5" fill="#1e293b">purpose : "register" | "reset_password"</text>
+            <text x="14" y="116" font-size="11.5" fill="#1e293b">code_hash : String (HMAC-SHA256)</text>
+            <text x="14" y="136" font-size="11.5" fill="#1e293b">attempts : Integer (max 5)</text>
+            <text x="14" y="156" font-size="11.5" fill="#64748b">created_at : Date</text>
+            <text x="14" y="176" font-size="11.5" font-weight="700" fill="#dc2626">TTL expires_at : Date (0s expire)</text>
+          </g>
+
+          <!-- HOUSES -->
+          <g transform="translate(360, 20)">
+            <rect width="280" height="232" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+            <rect width="280" height="34" rx="8" fill="#7c3aed" />
+            <text x="14" y="22" font-size="13" font-weight="800" fill="#ffffff">houses</text>
+            <text x="266" y="22" text-anchor="end" font-size="10.5" fill="#ede9fe">Gömülü Üyeler</text>
+
+            <text x="14" y="56" font-size="11.5" font-weight="700" fill="#5b21b6">PK _id : Integer (Auto-Inc)</text>
+            <text x="14" y="76" font-size="11.5" fill="#1e293b">name : String</text>
+            <text x="14" y="96" font-size="11.5" fill="#64748b">description : String | null</text>
+            <text x="14" y="116" font-size="11.5" font-weight="700" fill="#2563eb">FK admin_id : Integer → users._id</text>
+            <rect x="12" y="128" width="256" height="66" rx="6" fill="#f5f3ff" stroke="#c4b5fd" />
+            <text x="20" y="146" font-size="11" font-weight="700" fill="#5b21b6">members : Array&lt;Embedded&gt;</text>
+            <text x="26" y="162" font-size="10.5" fill="#1e293b">• FK user_id : Integer → users._id</text>
+            <text x="26" y="176" font-size="10.5" fill="#1e293b">• role : "admin" | "member"</text>
+            <text x="26" y="190" font-size="10.5" fill="#64748b">• joined_at : Date</text>
+            <text x="14" y="216" font-size="11.5" fill="#64748b">created_at, updated_at : Date</text>
+          </g>
+
+          <!-- TASKS -->
+          <g transform="translate(705, 20)">
+            <rect width="275" height="252" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <rect width="275" height="34" rx="8" fill="#059669" />
+            <text x="14" y="22" font-size="13" font-weight="800" fill="#ffffff">tasks</text>
+            <text x="260" y="22" text-anchor="end" font-size="10.5" fill="#d1fae5">Koleksiyon</text>
+
+            <text x="14" y="56" font-size="11.5" font-weight="700" fill="#065f46">PK _id : Integer (Auto-Inc)</text>
+            <text x="14" y="76" font-size="11.5" font-weight="700" fill="#7c3aed">FK house_id : Integer → houses._id</text>
+            <text x="14" y="96" font-size="11.5" font-weight="700" fill="#2563eb">FK created_by : Integer → users._id</text>
+            <text x="14" y="116" font-size="11.5" font-weight="700" fill="#2563eb">FK assigned_to : Integer | null → users._id</text>
+            <text x="14" y="136" font-size="11.5" fill="#1e293b">title : String</text>
+            <text x="14" y="156" font-size="11.5" fill="#64748b">description : String | null</text>
+            <text x="14" y="176" font-size="11.5" fill="#1e293b">status : pending|in_progress|completed|cancelled</text>
+            <text x="14" y="196" font-size="11.5" fill="#1e293b">priority : low|medium|high|urgent</text>
+            <text x="14" y="216" font-size="11.5" fill="#64748b">due_date, completed_at : Date | null</text>
+            <text x="14" y="236" font-size="11.5" fill="#64748b">created_at, updated_at : Date</text>
+          </g>
+
+          <!-- SHOPPING_ITEMS -->
+          <g transform="translate(520, 294)">
+            <rect width="460" height="226" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <rect width="460" height="34" rx="8" fill="#d97706" />
+            <text x="14" y="22" font-size="13" font-weight="800" fill="#ffffff">shopping_items</text>
+            <text x="446" y="22" text-anchor="end" font-size="10.5" fill="#fef3c7">Ortak Alışveriş Listesi</text>
+
+            <text x="14" y="56" font-size="11.5" font-weight="700" fill="#92400e">PK _id : Integer (Auto-Inc)</text>
+            <text x="14" y="76" font-size="11.5" font-weight="700" fill="#7c3aed">FK house_id : Integer → houses._id</text>
+            <text x="14" y="96" font-size="11.5" font-weight="700" fill="#2563eb">FK added_by : Integer → users._id</text>
+            <text x="14" y="116" font-size="11.5" fill="#2563eb">FK assigned_to : Integer | null → users._id</text>
+            <text x="14" y="136" font-size="11.5" fill="#2563eb">FK purchased_by : Integer | null → users._id</text>
+
+            <text x="265" y="56" font-size="11.5" fill="#1e293b">name : String</text>
+            <text x="265" y="76" font-size="11.5" fill="#1e293b">quantity : String ("2 litre")</text>
+            <text x="265" y="96" font-size="11.5" fill="#1e293b">category : String ("Market")</text>
+            <text x="265" y="116" font-size="11.5" fill="#64748b">note : String | null</text>
+            <text x="265" y="136" font-size="11.5" font-weight="700" fill="#059669">is_purchased : Boolean</text>
+
+            <line x1="14" y1="156" x2="446" y2="156" stroke="#e2e8f0" />
+            <text x="14" y="178" font-size="11.5" fill="#64748b">purchased_at : Date | null</text>
+            <text x="265" y="178" font-size="11.5" fill="#64748b">created_at, updated_at : Date</text>
+            <text x="14" y="204" font-size="11" font-weight="600" fill="#92400e">Sıralama: (is_purchased ASC, created_at DESC) → Alınmayanlar her zaman üstte</text>
+          </g>
+
+          <!-- Relationship Connectors -->
+          <!-- users -> houses -->
+          <path d="M 285 110 L 358 110" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#er-arrow)" />
+          <text x="322" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">1 : N (admin)</text>
+          <path d="M 285 162 L 358 162" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#er-arrow)" />
+          <text x="322" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">N : M (members)</text>
+
+          <!-- users -> verification_codes -->
+          <path d="M 152 252 L 152 308" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#er-arrow)" />
+          <text x="210" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">1 : N (email)</text>
+
+          <!-- houses -> tasks -->
+          <path d="M 640 86 L 703 86" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#er-arrow)" />
+          <text x="672" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">1 : N</text>
+
+          <!-- houses -> shopping_items -->
+          <path d="M 480 252 L 480 368 L 518 368" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#er-arrow)" />
+          <text x="444" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">1 : N</text>
+          <text x="444" y="338" text-anchor="middle" font-size="10" fill="#64748b">(house_id)</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 8. KOLEKSİYONLAR VE İNDEKSLER -->
+    <section id="koleksiyonlar">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Örnek MongoDB Belgeleri ve İndeks Stratejisi</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="schema-card">
+          <div class="schema-card-head">
+            <h4>houses</h4>
+            <span class="badge b-admin">Embedded Members</span>
+          </div>
+          <div class="schema-card-body">
+            <pre><code>{
+  "_id": 1,
+  "name": "Ana Ev",
+  "description": "Ortak görev ve market takibi",
+  "admin_id": 1,
+  "members": [
+    {
+      "user_id": 1,
+      "role": "admin",
+      "joined_at": ISODate("2026-12-28T18:00:00Z")
+    },
+    {
+      "user_id": 2,
+      "role": "member",
+      "joined_at": ISODate("2026-12-28T18:05:00Z")
+    }
+  ],
+  "created_at": ISODate("2026-12-28T18:00:00Z"),
+  "updated_at": ISODate("2026-12-28T18:05:00Z")
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-head">
+            <h4>tasks</h4>
+            <span class="badge m-post">Referenced (house_id)</span>
+          </div>
+          <div class="schema-card-body">
+            <pre><code>{
+  "_id": 1,
+  "house_id": 1,
+  "title": "Bulaşıkları makineye yerleştir",
+  "description": "Akşam yemeğinden sonra",
+  "status": "in_progress",
+  "priority": "high",
+  "due_date": ISODate("2026-12-29T20:00:00Z"),
+  "completed_at": null,
+  "created_by": 1,
+  "assigned_to": 2,
+  "created_at": ISODate("2026-12-28T18:10:00Z"),
+  "updated_at": ISODate("2026-12-28T18:20:00Z")
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>Tanımlı MongoDB İndeksleri (<code>app/core/database.py</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Koleksiyon</th>
+              <th>İndeks Adı</th>
+              <th>Alanlar</th>
+              <th>Özellik / Amaç</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>users</code></td><td><code>uniq_username_lower</code></td><td><code>username_lower ASC</code></td><td><strong>Unique</strong> — Büyük/küçük harf duyarsız tekil kullanıcı adı</td></tr>
+            <tr><td><code>users</code></td><td><code>uniq_email</code></td><td><code>email ASC</code></td><td><strong>Unique</strong> — Aynı e-posta ile çift kayıt engeli</td></tr>
+            <tr><td><code>verification_codes</code></td><td><code>idx_otp_email_purpose</code></td><td><code>(email ASC, purpose ASC)</code></td><td>Kayıt / şifre sıfırlama kodunu anında bulma</td></tr>
+            <tr><td><code>verification_codes</code></td><td><code>ttl_otp_expires_at</code></td><td><code>expires_at ASC</code></td><td><strong>TTL (0 sn)</strong> — 10 dakikası dolan OTP belgelerini otomatik siler</td></tr>
+            <tr><td><code>houses</code></td><td><code>idx_house_admin</code></td><td><code>admin_id ASC</code></td><td>Yönetici bazlı ev sorguları</td></tr>
+            <tr><td><code>houses</code></td><td><code>idx_house_members</code></td><td><code>members.user_id ASC</code></td><td><strong>Multikey</strong> — Kullanıcının üyesi olduğu tüm evleri hızla getirir</td></tr>
+            <tr><td><code>tasks</code></td><td><code>idx_tasks_house_status</code></td><td><code>(house_id ASC, status ASC)</code></td><td>Ev içindeki bekleyen / tamamlanan görev filtreleri</td></tr>
+            <tr><td><code>tasks</code></td><td><code>idx_tasks_house_assignee</code></td><td><code>(house_id ASC, assigned_to ASC)</code></td><td>"Sadece Bana Atananlar" sorgusunu indeks üzerinden çözer</td></tr>
+            <tr><td><code>tasks</code></td><td><code>idx_tasks_house_created</code></td><td><code>(house_id ASC, created_at DESC)</code></td><td>En yeni görevleri bellek içi sıralama yapmadan listeler</td></tr>
+            <tr><td><code>shopping_items</code></td><td><code>idx_shopping_house_purchased</code></td><td><code>(house_id ASC, is_purchased ASC)</code></td><td>"Alınanları Gizle" filtresi ve alınmayanları üstte sıralama</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. PYQT5 VE QT DESIGNER -->
+    <section id="pyqt5">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h2>Frontend Teknik Mimarisi (PyQt5 + Saf Qt Designer <code>.ui</code>)</h2>
+      </div>
+      <p>
+        Masaüstü istemcisi <strong>PyQt5</strong> ile geliştirilmiştir ve kesin bir mimari kural olarak
+        tüm görsel tasarım <strong>yalnızca Qt Designer (<code>.ui</code> XML)</strong> dosyalarında tutulur.
+        Python kontrolcüleri arayüz bileşeni çizmez; <code>PyQt5.uic.loadUi()</code> ile <code>.ui</code> dosyasını
+        çalışma zamanında yükler ve yalnızca <strong>sinyal-slot (Signal / Slot)</strong> bağlantıları ile
+        veri bağlama (data binding) işlemlerini yürütür.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qt Designer Dosyası (<code>.ui</code>)</th>
+              <th>Python Kontrolcüsü</th>
+              <th>Sorumluluk ve Önemli Widget'lar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>frontend/ui/auth_window.ui</code></td>
+              <td><code>AuthWindow</code></td>
+              <td>3 sekmeli (<code>tabAuth</code>): Giriş Yap, Kayıt Ol, 6 Haneli Kod Doğrula. Doğrulanmamış hesap <code>403</code> aldığında otomatik doğrulama sekmesine geçer.</td>
+            </tr>
+            <tr>
+              <td><code>frontend/ui/forgot_password_dialog.ui</code></td>
+              <td><code>ForgotPasswordDialog</code></td>
+              <td>Modal <code>QDialog</code>; e-posta ile 6 haneli şifre sıfırlama kodu ister ve yeni parolayı kaydeder.</td>
+            </tr>
+            <tr>
+              <td><code>frontend/ui/main_window.ui</code></td>
+              <td><code>MainWindow</code></td>
+              <td>Üst aktif ev seçici (<code>cmbHouses</code>) + 4 sekme: <strong>Yapılacak İşler</strong> (<code>tblTasks</code> — İşi Açan &amp; Atanan Kişi), <strong>Alışveriş Listesi</strong> (<code>tblShopping</code>), <strong>Ev ve Üyeler</strong> (<code>tblMembers</code>) ve <strong>Profil</strong> (şifre güncelleme, ev ismi güncelleme, eve kullanıcı ekleme).</td>
+            </tr>
+            <tr>
+              <td><code>frontend/ui/create_house_dialog.ui</code></td>
+              <td><code>CreateHouseDialog</code></td>
+              <td>Ev adı ve açıklama alarak yeni ev oluşturur (oluşturan otomatik Yönetici rolünü alır).</td>
+            </tr>
+            <tr>
+              <td><code>frontend/ui/create_task_dialog.ui</code></td>
+              <td><code>CreateTaskDialog</code></td>
+              <td>Görev başlığı, açıklama, atanacak üye (<code>Yönetici</code> / <code>Üye</code>), öncelik ve <code>QDateTimeEdit</code> takvim seçici.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout violet">
+        <strong>Rol Tabanlı Arayüz Kısıtlama (Defense in Depth):</strong>
+        <code>MainWindow._apply_current_house()</code> metodu, seçilen evdeki <code>my_role</code> değerine göre
+        (<code>"admin"</code> veya <code>"member"</code>) <code>grpAdminAddMember</code>, <code>btnRemoveMember</code>,
+        <code>btnTransferAdmin</code> ve <code>btnDeleteHouse</code> bileşenlerinin görünürlüğünü dinamik olarak ayarlar.
+        Bu kullanıcı deneyimi (UX) katmanıdır; gerçek güvenlik ise her zaman FastAPI backend'indeki <code>403 Forbidden</code>
+        denetimi ile garanti altındadır.
+      </div>
+    </section>
+
+    <!-- 10. QTHREAD VE OTURUM AKIŞI -->
+    <section id="threading">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Çoklu İş Parçacığı (<code>QThread</code>) ve Otomatik JWT Yenileme</h2>
+      </div>
+      <p>
+        PyQt5'te tüm pencere çizimleri ve fare/klavye olayları tek bir <strong>Ana UI İş Parçacığı (Main Event Loop)</strong>
+        üzerinde yürütülür. Bir buton tıklamasında doğrudan <code>httpx.get()</code> çağrısı yapılırsa ağ cevabı gelene kadar
+        pencere kilitlenir ("Yanıt Vermiyor"). Bu projede bu sorun <strong><code>ApiWorker(QThread)</code></strong> mimarisiyle çözülmüştür:
+      </p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">Şekil 4 — PyQt5 Main Thread ↔ QThread (ApiWorker) ↔ FastAPI Asenkron İletişim Akışı</div>
+        <svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PyQt5 QThread Akışı">
+          <defs>
+            <marker id="th-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="th-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <rect x="20" y="34" width="230" height="142" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <text x="135" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Main UI Thread</text>
+          <text x="135" y="82" text-anchor="middle" font-size="11" fill="#334155">1. Kullanıcı butona tıklar</text>
+          <text x="135" y="102" text-anchor="middle" font-size="11" fill="#334155">2. ApiWorker.start() çağrılır</text>
+          <text x="135" y="122" text-anchor="middle" font-size="11" fill="#334155">3. Arayüz DONMADAN çalışır</text>
+          <text x="135" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">6. Slot tetiklenir → Tablo güncellenir</text>
+
+          <rect x="350" y="34" width="245" height="142" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+          <text x="472" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">Worker Thread (QThread)</text>
+          <text x="472" y="84" text-anchor="middle" font-size="11" fill="#334155">frontend/worker.py → ApiWorker</text>
+          <text x="472" y="106" text-anchor="middle" font-size="11" fill="#334155">3. ApiClient._request() çalıştırır</text>
+          <text x="472" y="128" text-anchor="middle" font-size="11" fill="#334155">401 ise /auth/refresh ile yeniler</text>
+          <text x="472" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">5. finished / failed pyqtSignal yayar</text>
+
+          <rect x="695" y="34" width="225" height="142" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="807" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">FastAPI Sunucusu</text>
+          <text x="807" y="86" text-anchor="middle" font-size="11" fill="#334155">JWT Doğrulama + Pydantic</text>
+          <text x="807" y="108" text-anchor="middle" font-size="11" fill="#334155">MongoDB Motor Sorgusu</text>
+          <text x="807" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">4. JSON Yanıtı Döner</text>
+
+          <line x1="250" y1="84" x2="346" y2="84" stroke="#2563eb" stroke-width="2" marker-end="url(#th-arrow)" />
+          <text x="298" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">start()</text>
+
+          <line x1="348" y1="142" x2="254" y2="142" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#th-ok)" />
+          <text x="300" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">pyqtSignal (Thread-Safe)</text>
+
+          <line x1="595" y1="90" x2="691" y2="90" stroke="#2563eb" stroke-width="2" marker-end="url(#th-arrow)" />
+          <text x="643" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">HTTP Request</text>
+
+          <line x1="693" y1="132" x2="599" y2="132" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#th-ok)" />
+          <text x="646" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">JSON Response</text>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="code-caption"><span>frontend/worker.py — Thread-Safe API Çalışanı</span></div>
+          <pre><code>class ApiWorker(QThread):
+    finished = pyqtSignal(object)
+    failed = pyqtSignal(str, int)
+
+    def run(self) -> None:
+        try:
+            result = self._fn(*self._args, **self._kwargs)
+            self.finished.emit(result)
+        except ApiError as exc:
+            self.failed.emit(exc.message, exc.status_code)</code></pre>
+        </div>
+        <div>
+          <div class="code-caption"><span>frontend/api_client.py — 401 Şeffaf Token Yenileme</span></div>
+          <pre><code>if response.status_code == 401 and auth and retry_refresh and self.refresh_token:
+    if self._try_refresh():
+        return self._request(
+            method, path,
+            json_body=json_body, params=params,
+            auth=auth, retry_refresh=False,
+        )</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. DOCKER VE TEST MİMARİSİ -->
+    <section id="docker">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Docker Konteyner Orkestrasyonu ve Otomatik Test Stratejisi</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Servis / Konteyner</th>
+              <th>Taban İmaj</th>
+              <th>Port</th>
+              <th>Teknik Rol &amp; Sağlık Kontrolü</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>house-worker-mongo</code></td>
+              <td><code>mongo:7</code></td>
+              <td><code>27017</code></td>
+              <td>Kalıcı volume (<code>house_worker_mongo_data</code>) ve <code>mongosh ping</code> healthcheck.</td>
+            </tr>
+            <tr>
+              <td><code>house-worker-backend</code></td>
+              <td><code>python:3.11-slim</code></td>
+              <td><code>8000</code></td>
+              <td><code>mongodb</code> sağlıklı olunca başlar; kendi <code>/health</code> endpoint'i ile healthcheck verir.</td>
+            </tr>
+            <tr>
+              <td><code>house-worker-frontend</code></td>
+              <td><code>debian:bookworm-slim</code></td>
+              <td><code>6080</code></td>
+              <td><code>Xvfb + Fluxbox + x11vnc + noVNC</code> ile PyQt5 masaüstü uygulamasını tarayıcıya aktarır; <code>http://backend:8000</code> ile konuşur.</td>
+            </tr>
+            <tr>
+              <td><code>house-worker-qt-designer</code></td>
+              <td><code>debian:bookworm-slim</code></td>
+              <td><code>6081</code></td>
+              <td>Aynı GUI imajını <code>APP_MODE=designer</code> ile çalıştırır; <code>./frontend/ui</code> bind mount sayesinde kaydedilen tasarımlar doğrudan yerel diske yazılır.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Otomatik Test Mimarisi (11 / 11 Geçen Test)</h3>
+        <ul>
+          <li><strong>Backend Entegrasyon Testleri (<code>tests/test_api.py</code>):</strong> <code>pytest-asyncio</code> ve <code>httpx.ASGITransport</code> ile gerçek Docker MongoDB üzerinde izole bir <code>house_worker_test</code> veritabanı oluşturulur, tüm auth/OTP/JWT/ev/tek yönetici/görev/alışveriş senaryoları doğrulanır ve test sonunda geçici veritabanı silinir. Brevo gerçek API kotasını tüketmemek için <code>unittest.mock.patch</code> ile HTTP istek formatı doğrulanır.</li>
+          <li><strong>PyQt5 Arayüz Testleri (<code>tests/test_frontend_ui.py</code>):</strong> <code>QT_QPA_PLATFORM=offscreen</code> ile grafik ekran gerektirmeden 5 <code>.ui</code> dosyasının tamamının <code>uic.loadUi()</code> ile hatasız yüklendiği, sekme başlıklarında kısayol alt çizgisi (<code>&amp;</code>) olmadığı ve Yönetici/Üye görünürlük kurallarının doğru çalıştığı test edilir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. HOCANIN SORABİLECEĞİ SORULAR -->
+    <section id="sunum-qa">
+      <div class="section-header">
+        <div class="section-num">12</div>
+        <h2>Sunum Hazırlığı: Hocanın Sorabileceği Teknik Sorular ve Cevaplar</h2>
+      </div>
+      <p>
+        Proje sunumu sırasında öğretim üyesinin en sık yöneltebileceği mimari sorular ve savunmanızda
+        kullanabileceğiniz net yazılım mühendisliği cevapları:
+      </p>
+
+      <details class="qa" open>
+        <summary>1. Neden ilişkisel veritabanı (PostgreSQL/MySQL) yerine MongoDB seçtiniz?</summary>
+        <div class="qa-body">
+          Ev üyelikleri (<code>houses.members[]</code>) gibi küçük ve sık okunan ilişkileri tek belgede gömülü tutarak
+          her yetkilendirme kontrolünde <code>JOIN</code> maliyetini ortadan kaldırdık. Ayrıca doğrulama kodları için
+          MongoDB'nin yerleşik <strong>TTL (Time-To-Live)</strong> indeksi sayesinde harici bir cron job yazmadan
+          10 dakikası dolan OTP kayıtlarının otomatik temizlenmesini sağladık. Büyüyen varlıkları (<code>tasks</code>,
+          <code>shopping_items</code>) ise ayrı koleksiyonlarda referanslı tutarak ölçeklenebilirliği koruduk.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>2. PyQt5 masaüstü uygulamasında neden QThread kullandınız? Doğrudan HTTP isteği atsanız ne olurdu?</summary>
+        <div class="qa-body">
+          Qt arayüzleri olay güdümlü (event-driven) tek bir ana iş parçacığında çalışır. Ağ isteği doğrudan ana
+          thread içinde yapılırsa sunucu yanıtı gelene kadar (veya zaman aşımında 15 saniye boyunca) pencere çizilemez,
+          butonlar tepki vermez ve işletim sistemi uygulamayı "Yanıt Vermiyor" olarak işaretler. <code>ApiWorker(QThread)</code>
+          ağ G/Ç'sini arka plana alır ve Qt'nin thread-safe <code>pyqtSignal</code> kuyruğu üzerinden sonucu ana thread'e iletir.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>3. 6 haneli doğrulama kodunu neden veritabanında açık metin saklamadınız?</summary>
+        <div class="qa-body">
+          Veritabanı yedeği veya okuma yetkisi ele geçirilse dahi aktif doğrulama kodlarının okunamaması için kodları
+          sunucu gizli anahtarıyla <code>HMAC-SHA256</code> özetleyip sakladık. Karşılaştırmada zamanlama saldırılarını
+          (timing attack) önlemek için <code>hmac.compare_digest()</code> kullandık; ayrıca 5 hatalı deneme sınırı,
+          60 saniye tekrar gönderim kilidi ve 10 dakikalık TTL ile kaba kuvvet (brute-force) saldırılarını engelledik.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>4. Evde yalnızca 1 yönetici olma kuralını nasıl garanti altına alıyorsunuz?</summary>
+        <div class="qa-body">
+          İki katmanda garanti ediyoruz: Veri modelinde her ev belgesinin tekil bir <code>admin_id</code> alanı vardır.
+          API katmanında <code>POST /houses/{id}/members</code> yeni eklenen herkesi sabit <code>"member"</code> rolüyle ekler,
+          yönetici kendini çıkaramaz veya evden ayrılamaz. Yöneticilik yalnızca <code>POST /transfer-admin</code> üzerinden
+          devredilebilir ve bu işlem aynı güncelleme içinde eski yöneticiyi <code>member</code>, yeni üyeyi <code>admin</code> yapar.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>5. PyQt5 arayüzünü neden Python koduyla değil Qt Designer (.ui) ile geliştirdiniz?</summary>
+        <div class="qa-body">
+          Görsel tasarım (<code>.ui</code> XML) ile iş mantığını (<code>views/*.py</code>) birbirinden ayırarak
+          <strong>Separation of Concerns</strong> ilkesini uyguladık. Tasarım değişiklikleri Python koduna dokunmadan
+          doğrudan Qt Designer üzerinden yapılabilir; <code>uic.loadUi()</code> dosyayı çalışma zamanında yüklediği için
+          ekstra kod üretim (<code>pyuic5</code>) adımı gerektirmez ve bakım maliyetini düşürür.
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>6. Docker içinde çalışan Linux GUI uygulamasını (PyQt5 ve Qt Designer) macOS'ta nasıl çalıştırdınız?</summary>
+        <div class="qa-body">
+          Konteyner içinde sanal ekran sunucusu (<strong>Xvfb</strong>), hafif pencere yöneticisi (<strong>Fluxbox</strong>),
+          VNC sunucusu (<strong>x11vnc</strong>) ve WebSocket köprüsü (<strong>noVNC / websockify</strong>) kurduk.
+          Böylece macOS üzerinde XQuartz gibi ek kurulumlara gerek kalmadan <code>localhost:6080</code> üzerinden PyQt5
+          uygulamasına, <code>localhost:6081</code> üzerinden Qt Designer'a doğrudan tarayıcıdan erişilebiliyor.
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <script>
+    // Tema Değiştirici (Açık / Koyu)
+    const themeBtn = document.getElementById("themeToggle");
+    const rootEl = document.documentElement;
+    themeBtn.addEventListener("click", () => {
+      const isDark = rootEl.getAttribute("data-theme") === "dark";
+      rootEl.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Koyu Tema" : "Açık Tema";
+    });
+
+    // API Tablosu Kategori Filtresi
+    const filterButtons = document.querySelectorAll("#apiFilters .filter-btn");
+    const apiRows = document.querySelectorAll("#apiTable tbody tr");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const group = btn.dataset.group;
+        apiRows.forEach((row) => {
+          row.style.display = (group === "all" || row.dataset.group === group) ? "" : "none";
+        });
+      });
+    });
+
+    // Kaydırmaya Göre Sol Menü Aktif Bağlantı Vurgusu
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sections = Array.from(navLinks)
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + entry.target.id
+              );
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
